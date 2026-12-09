@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react"
 import Image from "@/components/optimized-image"
+import Link from "next/link"
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi"
 
 export default function WorksSection({ projects }) {
@@ -11,45 +12,9 @@ export default function WorksSection({ projects }) {
   const [startX, setStartX] = useState(0)
   const [scrollLeftPos, setScrollLeftPos] = useState(0)
 
-  const defaultProjects = [
-    {
-      id: 1,
-      title: "Exo Pay App",
-      year: "2026",
-      tags: ["Web Design", "MERN Stack"],
-      image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: 2,
-      title: "Planet9 UI/UX",
-      year: "2025",
-      tags: ["UX/UI", "Next.js"],
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: 3,
-      title: "Frado SaaS Platform",
-      year: "2025",
-      tags: ["Mobile App", "React Native"],
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: 4,
-      title: "Apex Crypto Wallet",
-      year: "2024",
-      tags: ["Fintech", "Web3"],
-      image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: 5,
-      title: "Nova Dashboard",
-      year: "2024",
-      tags: ["Design System", "Tailwind CSS"],
-      image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop",
-    },
-  ]
+  const projectList = Array.isArray(projects) ? projects : []
 
-  const projectList = projects || defaultProjects
+  if (projectList.length === 0) return null
 
   // Update progress bar indicator on scroll
   const handleScroll = () => {
@@ -129,7 +94,7 @@ export default function WorksSection({ projects }) {
               className="flex-none w-[320px] sm:w-[480px] lg:w-[580px] group flex flex-col gap-4"
             >
               {/* Image Preview Container */}
-              <div className="relative w-full h-[220px] sm:h-[300px] lg:h-[350px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#e4e4e7] border border-black/5">
+              <Link href={project.href || `/projects/${project.slug || ""}`} aria-label={`View ${project.title} project`} className="relative block w-full h-[220px] sm:h-[300px] lg:h-[350px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#e4e4e7] border border-black/5">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -138,15 +103,13 @@ export default function WorksSection({ projects }) {
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105 pointer-events-none"
                   draggable={false}
                 />
-              </div>
+              </Link>
 
               {/* Title & Metadata Row */}
               <div className="flex items-center justify-between gap-2 px-1">
                 {/* Title and Year */}
                 <div className="flex items-center gap-2">
-                  <h3 className="text-lg sm:text-xl font-medium tracking-tight text-[#0f1420]">
-                    {project.title}
-                  </h3>
+                  <Link href={project.href || `/projects/${project.slug || ""}`} className="text-lg sm:text-xl font-medium tracking-tight text-[#0f1420] hover:underline">{project.title}</Link>
                   <span className="text-lg sm:text-xl font-medium text-[#a1a1aa]">
                     — {project.year}
                   </span>

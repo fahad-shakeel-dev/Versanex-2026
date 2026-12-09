@@ -271,11 +271,19 @@ export default function AboutServiceSection({ text, images }) {
               className="relative w-[180px] sm:w-[220px] lg:w-[250px] h-[180px] sm:h-[220px] lg:h-[250px] rounded-2xl overflow-hidden bg-[#e4e4e7] shrink-0 border border-black/5"
             >
               <Image
-                src={item.src}
+                src={typeof item === "string" ? item : item.src}
                 alt={item.alt || ""}
                 fill
                 sizes="(max-width: 640px) 180px, (max-width: 1024px) 220px, 250px"
                 className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                unoptimized
+                onError={event => {
+                  const image = event.currentTarget
+                  if (!image.dataset.fallbackApplied) {
+                    image.dataset.fallbackApplied = "true"
+                    image.src = "/placeholder.jpg"
+                  }
+                }}
               />
             </div>
           ))}

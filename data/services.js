@@ -1,4 +1,22 @@
 import { ACTIVE_SERVICE_SLUGS } from "@/data/service-slugs"
+import { getStaticProject } from "@/data/project-media"
+
+function serviceProjects(slugs) {
+  return slugs.map((slug, index) => {
+    const project = getStaticProject(slug)
+    if (!project) return null
+    const source = project.homeImage || project.images?.[0]
+    const image = typeof source === "string" ? source : source?.url
+    return {
+      id: project.slug || index,
+      title: project.title,
+      year: String(project.createdAt?.slice?.(0, 4) || ""),
+      tags: [project.subCategory || project.category || ""].filter(Boolean).slice(0, 2),
+      image,
+      href: `/projects/${project.slug}`,
+    }
+  }).filter(project => project?.image)
+}
 
 const serviceCatalog = [
   // 1. Custom Software Development
@@ -22,12 +40,12 @@ const serviceCatalog = [
       tagline: "ABOUT CUSTOM SOFTWARE",
       aboutText: "Great software isn't just lines of code — it's the digital engine of your business, designed to solve complex problems and scale limitlessly.",
       images: [
-        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=85&w=1920&auto=format&fit=crop"
       ]
     },
     detailsData: {
@@ -54,12 +72,7 @@ const serviceCatalog = [
         }
       ]
     },
-    projectsData: [
-      { id: 1, title: "Fintech Dashboard", year: "2025", tags: ["React", "Node.js"], image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" },
-      { id: 2, title: "Logistics ERP", year: "2024", tags: ["Next.js", "PostgreSQL"], image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop" },
-      { id: 3, title: "Healthcare Portal", year: "2024", tags: ["Vue", "Python"], image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" },
-      { id: 4, title: "Analytics Tool", year: "2023", tags: ["Data", "AWS"], image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=800&auto=format&fit=crop" },
-    ],
+    projectsData: serviceProjects(["finance-flow-finance-management-system", "hrms-system", "petrol-management-system", "salon-management-system", "callmind-ai-voice-calling-platform"]),
     processData: [
       { number: "01", title: "Discovery & Architecture", duration: "2 weeks", description: "Deep dive into your business logic to architect a scalable system and database schema." },
       { number: "02", title: "Agile Development", duration: "4-12 weeks", description: "Iterative development with regular sprint demos so you can see your software take shape." },
@@ -150,12 +163,12 @@ const serviceCatalog = [
       tagline: "ABOUT WEB DEVELOPMENT",
       aboutText: "A great website is not just a page on the internet — it is your brand's first impression, your best salesperson, and your most scalable asset working around the clock.",
       images: [
-        "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=85&w=1920&auto=format&fit=crop"
       ]
     },
     detailsData: {
@@ -182,12 +195,7 @@ const serviceCatalog = [
         }
       ]
     },
-    projectsData: [
-      { id: 1, title: "TechCorp Site", year: "2025", tags: ["Next.js", "Tailwind"], image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" },
-      { id: 2, title: "Creative Agency", year: "2024", tags: ["GSAP", "React"], image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop" },
-      { id: 3, title: "Real Estate Portal", year: "2024", tags: ["Web", "SEO"], image: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=800&auto=format&fit=crop" },
-      { id: 4, title: "Startup Landing", year: "2023", tags: ["Marketing", "Framer"], image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=800&auto=format&fit=crop" },
-    ],
+    projectsData: serviceProjects(["luxurystay", "mahal-foret-hayat", "time-center-modern-watch-retail-website", "food-delivery-web-app", "maxcoat"]),
     processData: [
       { number: "01", title: "Discovery & Scoping", duration: "1 week", description: "We map out requirements, define technical scope, and align on timelines and goals." },
       { number: "02", title: "Design & Prototyping", duration: "2 weeks", description: "Interactive Figma prototypes for your approval before development begins." },
@@ -310,12 +318,7 @@ const serviceCatalog = [
         }
       ]
     },
-    projectsData: [
-      { id: 1, title: "HR Platform", year: "2025", tags: ["SaaS", "Next.js"], image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" },
-      { id: 2, title: "Marketing Automation", year: "2024", tags: ["B2B", "React"], image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=800&auto=format&fit=crop" },
-      { id: 3, title: "Project Manager", year: "2024", tags: ["Productivity", "SaaS"], image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" },
-      { id: 4, title: "Finance Tracker", year: "2023", tags: ["Fintech", "Vue"], image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=800&auto=format&fit=crop" },
-    ],
+    projectsData: serviceProjects(["finance-flow-finance-management-system", "hrms-system", "petrol-management-system", "salon-management-system"]),
     processData: [
       { number: "01", title: "Product Strategy & Scoping", duration: "2 weeks", description: "Defining MVP features, user personas, and core technical architecture." },
       { number: "02", title: "UX/UI Design", duration: "3 weeks", description: "Designing intuitive workflows and user interfaces optimized for retention." },
@@ -438,12 +441,7 @@ const serviceCatalog = [
         }
       ]
     },
-    projectsData: [
-      { id: 1, title: "Fitness Tracker", year: "2025", tags: ["React Native", "Health"], image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop" },
-      { id: 2, title: "Food Delivery", year: "2024", tags: ["Flutter", "Maps"], image: "https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=800&auto=format&fit=crop" },
-      { id: 3, title: "Social Connect", year: "2024", tags: ["iOS", "Android"], image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=800&auto=format&fit=crop" },
-      { id: 4, title: "Crypto Wallet", year: "2023", tags: ["React Native", "Fintech"], image: "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=800&auto=format&fit=crop" },
-    ],
+    projectsData: serviceProjects(["fixit-your-ai-powered-home-services-companion"]),
     processData: [
       { number: "01", title: "App Strategy & UX", duration: "2 weeks", description: "Defining user flows and crafting a mobile-first user experience." },
       { number: "02", title: "UI Design & Prototyping", duration: "2 weeks", description: "Designing beautiful interfaces that follow iOS Human Interface and Android Material guidelines." },
@@ -566,12 +564,7 @@ const serviceCatalog = [
         }
       ]
     },
-    projectsData: [
-      { id: 1, title: "Fintech App Redesign", year: "2025", tags: ["UI/UX", "Figma"], image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800&auto=format&fit=crop" },
-      { id: 2, title: "Healthcare Portal UX", year: "2024", tags: ["Research", "Prototyping"], image: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=800&auto=format&fit=crop" },
-      { id: 3, title: "E-Commerce Design System", year: "2024", tags: ["Design System", "UI"], image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?q=80&w=800&auto=format&fit=crop" },
-      { id: 4, title: "SaaS Dashboard UI", year: "2023", tags: ["Dashboard", "Figma"], image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=800&auto=format&fit=crop" },
-    ],
+    projectsData: serviceProjects(["apex-ielts-writing", "finance-flow-finance-management-system", "time-center-modern-watch-retail-website", "maxcoat"]),
     processData: [
       { number: "01", title: "Research & Discovery", duration: "1-2 weeks", description: "Understanding users, market context, and business objectives." },
       { number: "02", title: "Wireframing & UX", duration: "2 weeks", description: "Structuring content, navigation, and user flows for maximum usability." },
@@ -694,12 +687,7 @@ const serviceCatalog = [
         }
       ]
     },
-    projectsData: [
-      { id: 1, title: "Luxury Fashion Store", year: "2025", tags: ["Shopify Plus", "E-commerce"], image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800&auto=format&fit=crop" },
-      { id: 2, title: "Tech Gadgets Outlet", year: "2024", tags: ["Headless", "Next.js"], image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=800&auto=format&fit=crop" },
-      { id: 3, title: "Artisan Coffee Brand", year: "2024", tags: ["WooCommerce", "Design"], image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop" },
-      { id: 4, title: "Beauty Products Hub", year: "2023", tags: ["Shopify", "Custom Theme"], image: "https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?q=80&w=800&auto=format&fit=crop" },
-    ],
+    projectsData: serviceProjects(["maxcoat", "time-center-modern-watch-retail-website", "food-delivery-web-app"]),
     processData: [
       { number: "01", title: "Strategy & Platform Selection", duration: "1 week", description: "Evaluating your needs to recommend the best e-commerce platform and architecture." },
       { number: "02", title: "Store Design & UX", duration: "2-3 weeks", description: "Crafting a frictionless shopping experience focused on conversions." },
