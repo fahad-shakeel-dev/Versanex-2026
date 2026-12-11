@@ -47,12 +47,9 @@ export default function ProjectListRow({ project, number, imageUrl, label }) {
     previewRef.current.style.top = `${point.top}px`
   }
 
-  const RowTag = project.isBriefProject ? "div" : Link
-  const rowLinkProps = project.isBriefProject ? {} : { href: `/projects/${project.slug}` }
-
   return (
     <article>
-      <RowTag {...rowLinkProps} className={styles.listRow}
+      <Link href={`/projects/${project.slug}`} className={styles.listRow}
         onPointerEnter={show} onPointerMove={move} onPointerLeave={() => setPreview(null)}
         onBlur={() => setPreview(null)} onClick={() => setPreview(null)}
         onKeyDown={event => { if (event.key === "Escape") setPreview(null) }}
@@ -66,7 +63,7 @@ export default function ProjectListRow({ project, number, imageUrl, label }) {
         <div className={styles.rowTags}>{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         <span className={styles.rowCategory}>{project.subCategory || label}</span>
         <ArrowUpRight className={styles.rowArrow} size={22} aria-hidden="true" />
-      </RowTag>
+      </Link>
       {preview && createPortal(
         <div ref={previewRef} className={styles.hoverPreview} style={preview} aria-hidden="true">
           <div className={styles.previewImage}>

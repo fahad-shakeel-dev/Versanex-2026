@@ -5,11 +5,10 @@ import Image from "@/components/optimized-image"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { getStaticProjects, withProjectMedia } from "@/data/project-media"
-import { briefProjects } from "@/data/brief-projects"
 import { absoluteUrl, serializeJsonLd } from "@/lib/seo"
 import styles from "./portfolio.module.css"
 
-const initialFeaturedProjects = [...briefProjects.slice(0, 3), ...getStaticProjects().slice(0, 1)]
+const initialFeaturedProjects = getStaticProjects().slice(0, 4)
 
 export default function Portfolio() {
   const [projects, setProjects] = useState(initialFeaturedProjects)
@@ -19,7 +18,7 @@ export default function Portfolio() {
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.data)) {
-          setProjects([...briefProjects.slice(0, 3), ...data.data.map(withProjectMedia)].slice(0, 4))
+          setProjects(data.data.map(withProjectMedia).slice(0, 4))
         }
       })
       .catch((err) => { console.error("Error fetching projects:", err) })
@@ -37,7 +36,7 @@ export default function Portfolio() {
       position: i + 1,
       item: {
         "@type": "CreativeWork",
-        url: p.isBriefProject ? absoluteUrl(`/projects#${p.slug}`) : absoluteUrl(`/projects/${p.slug}`),
+        url: absoluteUrl(`/projects/${p.slug}`),
         name: p.title,
         description: p.description,
       },
@@ -66,7 +65,7 @@ export default function Portfolio() {
       variants={variants}
       className="group relative flex flex-col cursor-pointer"
     >
-      <Link href={p.isBriefProject ? "/projects" : `/projects/${p.slug}`} className="block">
+      <Link href={`/projects/${p.slug}`} className="block">
         <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-slate-200 dark:bg-neutral-900 shadow-sm transition-all duration-500 group-hover:shadow-2xl">
           <Image
             src={p.homeImage?.url || p.images?.[0]?.url || "/placeholder.svg"}

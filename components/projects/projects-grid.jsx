@@ -7,7 +7,6 @@ import { projectCategories } from "./portfolio-header"
 import styles from "./projects-gallery.module.css"
 import ProjectListRow from "./project-list-row"
 import { withProjectMedia } from "@/data/project-media"
-import { briefProjects } from "@/data/brief-projects"
 
 const HIDDEN_CATEGORIES = ["graphic-designing", "video-editing", "content-writing", "digital-marketing", "software-quality-assurance"]
 const PER_PAGE = 8
@@ -19,7 +18,7 @@ const MOCKUP_PREVIEW_SLUGS = new Set([
 ])
 
 export default function ProjectsGrid({ category, view = "grid", initialProjects = null }) {
-  const [projects, setProjects] = useState(() => (Array.isArray(initialProjects) && initialProjects.length ? initialProjects : briefProjects))
+  const [projects, setProjects] = useState(() => Array.isArray(initialProjects) ? initialProjects : [])
   const [loading, setLoading] = useState(() => !(Array.isArray(initialProjects) && initialProjects.length))
   const [error, setError] = useState("")
   const [currentPage, setCurrentPage] = useState(1)
@@ -40,11 +39,9 @@ export default function ProjectsGrid({ category, view = "grid", initialProjects 
               : "custom-systems"
           return { ...project, category: normalizedCategory }
         })
-        setProjects([...briefProjects, ...actualProjects])
+        setProjects(actualProjects)
       } catch (err) {
-        if (!Array.isArray(initialProjects) || !initialProjects.length) {
-          setProjects(briefProjects)
-        }
+        if (!Array.isArray(initialProjects)) setProjects([])
         if (err.name !== "AbortError") setError("")
       } finally {
         if (!controller.signal.aborted) setLoading(false)
@@ -96,20 +93,20 @@ export default function ProjectsGrid({ category, view = "grid", initialProjects 
     <>
       <div className={gridClass}>
         {ordered.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((project, index) => {
-          const image = (project.isBriefProject && project.homeImage) || (MOCKUP_PREVIEW_SLUGS.has(project.slug) && project.homeImage) || project.images?.[0]
+          const image = (MOCKUP_PREVIEW_SLUGS.has(project.slug) && project.homeImage) || project.images?.[0]
           const imageUrl = typeof image?.url === "string" && image.url.trim() ? image.url : "/placeholder.svg"
           const label = projectCategories.find(item => item.key === project.category)?.label || project.category?.replace(/-/g, " ")
           const date = project.createdAt ? new Date(project.createdAt) : null
           const year = date && !Number.isNaN(date.getTime()) ? date.getFullYear() : null
           const tags = [...new Set([label, project.subCategory || project.skills?.[0]])].filter(Boolean)
-          const CardLink = project.isBriefProject ? "div" : Link
+          const CardLink = Link
           if (view === "list") return (
             <ProjectListRow key={`${category}-${page}-${project._id || project.slug}`} project={project}
               number={(page - 1) * PER_PAGE + index + 1} imageUrl={imageUrl} label={label} />
           )
           return (
-            <article key={project._id || project.slug} id={project.isBriefProject ? project.slug : undefined} className={styles.card}>
-              <CardLink {...(project.isBriefProject ? {} : { href: `/projects/${project.slug}` })} className={styles.cardLink} aria-label={project.isBriefProject ? `${project.title} project summary` : `View project: ${project.title}`}>
+            <article key={project._id || project.slug} className={styles.card}>
+              <CardLink href={`/projects/${project.slug}`} className={styles.cardLink} aria-label={`View project: ${project.title}`}>
                 <div className={styles.image}>
                   <Image src={imageUrl} alt={image?.alt || project.title || "Project preview"}
                     fill sizes="(max-width: 767px) 100vw, 45vw"

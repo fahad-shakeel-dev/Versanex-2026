@@ -1,7 +1,6 @@
 import { siteConfig } from "@/lib/siteConfig"
 import { services } from "@/data/services"
 import { faqData } from "@/data/information-pages"
-import { briefProjects } from "@/data/brief-projects"
 import { getStaticProjects } from "@/data/project-media"
 
 export const dynamic = "force-static"
@@ -42,7 +41,6 @@ export function GET() {
       "",
     ]),
     "## Projects & Case Studies",
-    ...briefProjects.map((project) => `- ${project.title}: ${project.description} (${project.results})`),
     ...staticProjects.map((project) => `- ${project.title} (${siteConfig.url}/projects/${project.slug}): ${project.description}`),
     "",
     "## Frequently Asked Questions",

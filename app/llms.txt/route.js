@@ -15,7 +15,7 @@ export function GET() {
     "Clinics, law firms, real estate, SaaS startups, e-commerce brands and local service businesses.",
     "",
     "## Work",
-    `- [Projects](${siteConfig.url}/projects): Booking system for a UK wellness clinic, AI cold-calling platform, white-label agency SaaS, biometric attendance kiosks, distribution management system.`,
+    `- [Projects](${siteConfig.url}/projects): Browse published VersaNex project case studies.`,
     "",
     "## Company",
     `- [About](${siteConfig.url}/about)`,

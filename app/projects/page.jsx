@@ -19,9 +19,7 @@ export default async function PortfolioPage() {
         "@type": "CreativeWork",
         name: project.title,
         description: project.description,
-        url: project.isBriefProject
-          ? absoluteUrl(`/projects#${project.slug}`)
-          : absoluteUrl(`/projects/${encodeURIComponent(project.slug)}`),
+        url: absoluteUrl(`/projects/${encodeURIComponent(project.slug)}`),
       },
     })),
   }
