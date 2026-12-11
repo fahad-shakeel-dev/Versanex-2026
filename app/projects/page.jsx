@@ -1,29 +1,41 @@
-"use client"
-import { useState } from "react"
-import PortfolioHeader from "@/components/projects/portfolio-header"
-import ProjectsGrid from "@/components/projects/projects-grid"
-import Footer from "@/components/footer"
-import Navbar from "@/components/navbar"
-import ProjectsHero from "@/components/projects/projects-hero"
-import styles from "@/components/projects/projects-gallery.module.css"
+import ProjectsPageClient from "@/components/projects/ProjectsPageClient"
+import StructuredData from "@/components/seo/StructuredData"
+import { getPublicProjectsList } from "@/lib/projects-data"
+import { absoluteUrl, createBreadcrumbs } from "@/lib/seo"
 
-export default function PortfolioPage() {
-  const [activeFilter, setActiveFilter] = useState("All")
-  const [view, setView] = useState("grid")
+export const dynamic = "force-dynamic"
+
+export default async function PortfolioPage() {
+  const initialProjects = await getPublicProjectsList()
+
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "VersaNex Projects",
+    itemListElement: initialProjects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.description,
+        url: project.isBriefProject
+          ? absoluteUrl(`/projects#${project.slug}`)
+          : absoluteUrl(`/projects/${encodeURIComponent(project.slug)}`),
+      },
+    })),
+  }
+
   return (
     <>
-      <Navbar />
-      <main>
-        <ProjectsHero />
-        <section id="projects" aria-labelledby="projects-heading" className={styles.section}>
-          <div className={styles.inner}>
-            <PortfolioHeader activeFilter={activeFilter} onFilterChange={setActiveFilter}
-              view={view} onViewChange={setView} />
-            <ProjectsGrid category={activeFilter} view={view} />
-          </div>
-        </section>
-      </main>
-      <Footer />
+      <StructuredData
+        data={createBreadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ])}
+      />
+      <StructuredData data={itemListSchema} />
+      <ProjectsPageClient initialProjects={initialProjects} />
     </>
   )
 }

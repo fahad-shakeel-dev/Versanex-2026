@@ -10,7 +10,7 @@ const SECTIONS = [
         id: "team",
         title: "About - Team",
         subtitle: "Multidisciplinary built for results.",
-        text: "VersaNex is powered by a team of 12 specialists spanning design, strategy, and analytics, collaborating closely to create measurable, performance-driven digital experiences.",
+        text: "VersaNex brings design, strategy, and technology together to create thoughtful digital experiences for growing businesses.",
     },
     {
         id: "clients",

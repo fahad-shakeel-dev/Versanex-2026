@@ -4,8 +4,9 @@ import styles from "./projects-gallery.module.css"
 
 export const projectCategories = [
   { key: "All", label: "All" },
-  { key: "website-developing", label: "Web Design" },
-  { key: "mobile-app-development", label: "Mobile Apps" },
+  { key: "ai-automation", label: "AI & Automation" },
+  { key: "websites", label: "Websites" },
+  { key: "custom-systems", label: "Custom Systems" },
   // { key: "ui-ux", label: "UX/UI" },
 ]
 

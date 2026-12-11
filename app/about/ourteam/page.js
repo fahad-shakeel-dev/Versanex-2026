@@ -14,15 +14,6 @@ import Footer from "@/components/footer";
 
 const teamMembers = [
   {
-    img: "https://res.cloudinary.com/dbbbve4y4/image/upload/v1762032414/Fahad_hsf0lt.png",
-    name: "Fahad Joyia",
-    position: "Founder",
-    role: "WEB DEVELOPMENT",
-    bio: "Leading our development team with a vision for innovation and quality-driven solutions.",
-    linkedin: "https://www.linkedin.com/in/muhammad-fahad-shakeel-69569a371/",
-    email: "fahad.joyia@example.com",
-  },
-  {
     img: "https://res.cloudinary.com/dbbbve4y4/image/upload/v1762032416/Jami_iigsv8.png",
     name: "Hisham Hussain",
     position: "Graphic Designer",
@@ -91,11 +82,6 @@ const teamMembers = [
 ];
 
 const quotes = [
-  {
-    quote: "We build technology not just for today — but for the digital future.",
-    name: "Fahad",
-    position: "Web Developer",
-  },
   {
     quote: "Code with creativity — turning ideas into seamless digital experiences.",
     name: "Moaz",

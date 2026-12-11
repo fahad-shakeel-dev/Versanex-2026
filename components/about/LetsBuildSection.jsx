@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { siteConfig } from "@/lib/siteConfig"
 
 export default function LetsBuildSection() {
     const sectionRef = useRef(null)
@@ -107,7 +108,7 @@ export default function LetsBuildSection() {
                 {/* CTA Button */}
                 <div className="mt-12 sm:mt-16">
                     <a
-                        href="mailto:hello@example.com"
+                        href={`mailto:${siteConfig.email}`}
                         className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#111111] text-white font-medium text-base hover:bg-neutral-800 transition-all duration-300 shadow-sm"
                     >
                         <span>Start a project</span>

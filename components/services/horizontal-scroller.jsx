@@ -68,7 +68,7 @@ export default function HorizontalScroller({ items }) {
         <button
           onClick={() => scroll("left")}
           disabled={!canScrollLeft}
-          className="p-3 rounded-lg bg-slate-100 hover:bg-amber-500 text-slate-600 hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
+          className="p-3 rounded-lg bg-slate-100 hover:bg-amber-500 text-slate-600 hover:text-[#141b26] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
           aria-label="Scroll left"
         >
           <FaChevronLeft className="w-5 h-5" />
@@ -76,7 +76,7 @@ export default function HorizontalScroller({ items }) {
         <button
           onClick={() => scroll("right")}
           disabled={!canScrollRight}
-          className="p-3 rounded-lg bg-slate-100 hover:bg-amber-500 text-slate-600 hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
+          className="p-3 rounded-lg bg-slate-100 hover:bg-amber-500 text-slate-600 hover:text-[#141b26] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg"
           aria-label="Scroll right"
         >
           <FaChevronRight className="w-5 h-5" />

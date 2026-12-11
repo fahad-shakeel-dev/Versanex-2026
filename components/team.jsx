@@ -10,13 +10,6 @@ import Image from "@/components/optimized-image"
 
 const team = [
   {
-    name: "Fahad Joyia",
-    role: "Web Developer",
-    img: "https://res.cloudinary.com/dbbbve4y4/image/upload/v1762032414/Fahad_hsf0lt.png",
-    linkedin: "https://www.linkedin.com/in/muhammad-fahad-shakeel-69569a371/",
-    email: "fahad.shakeel.dev@gmail.com",
-  },
-  {
     name: "Hisham Hussain",
     role: "Graphic Designer",
     img: "https://res.cloudinary.com/dbbbve4y4/image/upload/v1762032416/Jami_iigsv8.png",

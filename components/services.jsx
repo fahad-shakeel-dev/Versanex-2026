@@ -5,6 +5,7 @@ import styles from "./services.module.css"
 
 const services = serviceCatalog.map((service, index) => ({
   id: "S/" + String(index + 1).padStart(3, "0"),
+  slug: service.slug,
   title: service.title,
   description: service.description,
   image: service.image,
@@ -57,6 +58,7 @@ export default function ServicesSection() {
                       <span className={`${styles.serviceId} text-xs font-mono italic text-slate-500 dark:text-slate-500 block mb-3`}>
                         {service.id}
                       </span>
+                      {service.slug === "ai-visibility" && <span className="mb-3 inline-flex rounded-full bg-[#f2ad08] px-3 py-1 text-xs font-semibold text-[#141b26]">Main Service</span>}
                       <h3 className={`${styles.title} text-[clamp(1.5rem,5vw,2.25rem)] lg:text-5xl [overflow-wrap:anywhere] font-normal text-slate-900 dark:text-white tracking-tight leading-tight`}>
                         {service.title}
                       </h3>

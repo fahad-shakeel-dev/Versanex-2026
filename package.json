@@ -6,6 +6,7 @@
   "scripts": {
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
     "dev": "cross-env NODE_OPTIONS=--max-old-space-size=1536 next dev",
+    "indexnow": "node scripts/ping-indexnow.mjs",
     "lint": "next lint",
     "start": "next start"
   },

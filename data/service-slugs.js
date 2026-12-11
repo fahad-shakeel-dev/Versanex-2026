@@ -1,6 +1,6 @@
 export const ACTIVE_SERVICE_SLUGS = [
-  "custom-software-development",
+  "ai-visibility",
+  "website-fixes",
   "web-development",
-  "saas-development",
-  "mobile-app-development",
+  "custom-software-development",
 ]

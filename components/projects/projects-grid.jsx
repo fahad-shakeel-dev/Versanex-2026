@@ -7,6 +7,7 @@ import { projectCategories } from "./portfolio-header"
 import styles from "./projects-gallery.module.css"
 import ProjectListRow from "./project-list-row"
 import { withProjectMedia } from "@/data/project-media"
+import { briefProjects } from "@/data/brief-projects"
 
 const HIDDEN_CATEGORIES = ["graphic-designing", "video-editing", "content-writing", "digital-marketing", "software-quality-assurance"]
 const PER_PAGE = 8
@@ -17,9 +18,9 @@ const MOCKUP_PREVIEW_SLUGS = new Set([
   "food-delivery-web-app",
 ])
 
-export default function ProjectsGrid({ category, view = "grid" }) {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
+export default function ProjectsGrid({ category, view = "grid", initialProjects = null }) {
+  const [projects, setProjects] = useState(() => (Array.isArray(initialProjects) && initialProjects.length ? initialProjects : briefProjects))
+  const [loading, setLoading] = useState(() => !(Array.isArray(initialProjects) && initialProjects.length))
   const [error, setError] = useState("")
   const [currentPage, setCurrentPage] = useState(1)
 
@@ -30,16 +31,28 @@ export default function ProjectsGrid({ category, view = "grid" }) {
         const res = await fetch("/api/projects", { cache: "no-store", signal: controller.signal })
         const result = await res.json()
         if (!res.ok || !result.success || !Array.isArray(result.data)) throw new Error("Unable to load projects. Please refresh and try again.")
-        setProjects(result.data.map(withProjectMedia))
+        const actualProjects = result.data.map(withProjectMedia).map(project => {
+          const sourceCategory = project.category?.toLowerCase() || ""
+          const normalizedCategory = sourceCategory.includes("website") || sourceCategory.includes("web-develop")
+            ? "websites"
+            : sourceCategory.includes("ai") || sourceCategory.includes("automation")
+              ? "ai-automation"
+              : "custom-systems"
+          return { ...project, category: normalizedCategory }
+        })
+        setProjects([...briefProjects, ...actualProjects])
       } catch (err) {
-        if (err.name !== "AbortError") setError("Unable to load projects. Please refresh and try again.")
+        if (!Array.isArray(initialProjects) || !initialProjects.length) {
+          setProjects(briefProjects)
+        }
+        if (err.name !== "AbortError") setError("")
       } finally {
         if (!controller.signal.aborted) setLoading(false)
       }
     }
     load()
     return () => controller.abort()
-  }, [])
+  }, [initialProjects])
 
   useEffect(() => { setCurrentPage(1) }, [category])
 
@@ -83,19 +96,20 @@ export default function ProjectsGrid({ category, view = "grid" }) {
     <>
       <div className={gridClass}>
         {ordered.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((project, index) => {
-          const image = (MOCKUP_PREVIEW_SLUGS.has(project.slug) && project.homeImage) || project.images?.[0]
+          const image = (project.isBriefProject && project.homeImage) || (MOCKUP_PREVIEW_SLUGS.has(project.slug) && project.homeImage) || project.images?.[0]
           const imageUrl = typeof image?.url === "string" && image.url.trim() ? image.url : "/placeholder.svg"
           const label = projectCategories.find(item => item.key === project.category)?.label || project.category?.replace(/-/g, " ")
           const date = project.createdAt ? new Date(project.createdAt) : null
           const year = date && !Number.isNaN(date.getTime()) ? date.getFullYear() : null
           const tags = [...new Set([label, project.subCategory || project.skills?.[0]])].filter(Boolean)
+          const CardLink = project.isBriefProject ? "div" : Link
           if (view === "list") return (
-            <ProjectListRow key={`${category}-${page}-${project._id}`} project={project}
+            <ProjectListRow key={`${category}-${page}-${project._id || project.slug}`} project={project}
               number={(page - 1) * PER_PAGE + index + 1} imageUrl={imageUrl} label={label} />
           )
           return (
-            <article key={project._id} className={styles.card}>
-              <Link href={`/projects/${project.slug}`} className={styles.cardLink} aria-label={`View project: ${project.title}`}>
+            <article key={project._id || project.slug} id={project.isBriefProject ? project.slug : undefined} className={styles.card}>
+              <CardLink {...(project.isBriefProject ? {} : { href: `/projects/${project.slug}` })} className={styles.cardLink} aria-label={project.isBriefProject ? `${project.title} project summary` : `View project: ${project.title}`}>
                 <div className={styles.image}>
                   <Image src={imageUrl} alt={image?.alt || project.title || "Project preview"}
                     fill sizes="(max-width: 767px) 100vw, 45vw"
@@ -107,7 +121,12 @@ export default function ProjectsGrid({ category, view = "grid" }) {
                     {tags.map(tag => <span key={tag}>{tag}</span>)}
                   </div>
                 </div>
-              </Link>
+                {project.description && (
+                  <p className="px-1.5 pt-2.5 text-sm leading-relaxed text-[#4e5a6c]">
+                    {project.description}
+                  </p>
+                )}
+              </CardLink>
             </article>
           )
         })}

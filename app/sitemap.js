@@ -1,5 +1,6 @@
 import { services } from "@/data/services"
-import { absoluteUrl, SITE_URL } from "@/lib/seo"
+import { absoluteUrl } from "@/lib/seo"
+import { siteConfig } from "@/lib/siteConfig"
 import { publishedProjectFilter, getProjectSeoImages } from "@/lib/project-seo"
 import { getStaticProjects, withPublicProjects } from "@/data/project-media"
 
@@ -7,9 +8,16 @@ import { getStaticProjects, withPublicProjects } from "@/data/project-media"
 export const dynamic = "force-dynamic"
 
 export default async function sitemap() {
+  const defaultLastMod = siteConfig.lastUpdated
   const pages = ["", "/about", "/services", "/projects", "/contact", "/faqs", "/privacy-policy", "/terms-of-use"]
-  const entries = pages.map((path) => ({ url: SITE_URL + path }))
-  entries.push(...services.map((service) => ({ url: SITE_URL + "/services/" + service.slug })))
+  const entries = pages.map((path) => ({
+    url: siteConfig.url + path,
+    lastModified: defaultLastMod,
+  }))
+  entries.push(...services.map((service) => ({
+    url: siteConfig.url + "/services/" + service.slug,
+    lastModified: defaultLastMod,
+  })))
   let projects = []
   try {
     const [{ default: connectDB }, { default: Project }] = await Promise.all([
@@ -25,8 +33,8 @@ export default async function sitemap() {
     ...withPublicProjects(projects), ...getStaticProjects(),
   ].filter(project => project.slug).map(project => [project.slug, project])).values()]
   entries.push(...publicProjects.map((project) => ({
-    url: SITE_URL + "/projects/" + encodeURIComponent(project.slug),
-    ...(project.updatedAt ? { lastModified: project.updatedAt } : {}),
+    url: siteConfig.url + "/projects/" + encodeURIComponent(project.slug),
+    lastModified: project.updatedAt || defaultLastMod,
     images: getProjectSeoImages(project).map(image => absoluteUrl(image.url)),
   })))
   return entries

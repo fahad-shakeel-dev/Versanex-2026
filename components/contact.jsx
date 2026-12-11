@@ -3,7 +3,6 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
-import { services } from "@/data/services"
 import styles from "./home-contact.module.css"
 
 const fieldClass = "w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-[#090A0C] px-4 py-3 text-sm text-[#1b2b40] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#f2ad08] focus:border-transparent transition-colors"
@@ -17,6 +16,7 @@ export default function Contact() {
     service: "",
     description: "",
   })
+  const [websiteUrl, setWebsiteUrl] = useState("")
   const [consentChecked, setConsentChecked] = useState(false)
 
   const handleChange = (e) => {
@@ -36,7 +36,7 @@ export default function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, websiteUrl }),
       })
 
       await fetch("https://formspree.io/f/mbgrbvvj", {
@@ -48,6 +48,7 @@ export default function Contact() {
       if (data.success) {
         alert(`Thanks, ${formData.name || "[Client]"}! We’ll get back to you soon.`)
         setFormData({ name: "", email: "", service: "", description: "" })
+        setWebsiteUrl("")
         setConsentChecked(false)
       } else {
         alert("Failed to send message. Please try again.")
@@ -121,10 +122,15 @@ export default function Contact() {
               </div>
 
               <div>
+                <label htmlFor="home-website-url" className={labelClass}>Website URL</label>
+                <input id="home-website-url" name="websiteUrl" type="url" value={websiteUrl} onChange={event => setWebsiteUrl(event.target.value)} className={fieldClass} placeholder="https://yourwebsite.com" />
+              </div>
+
+              <div>
                 <label htmlFor="service" className={labelClass}>Select a Service</label>
                 <select id="service" name="service" value={formData.service} onChange={handleChange} required className={fieldClass}>
                   <option value="">-- Choose a Service --</option>
-                  {services.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}
+                  {["AI Visibility Audit", "Website Fixes", "New Website", "Custom Software"].map(service => <option key={service} value={service}>{service}</option>)}
                 </select>
               </div>
 

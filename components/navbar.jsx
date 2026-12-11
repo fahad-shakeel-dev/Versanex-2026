@@ -24,6 +24,8 @@ import {
 } from "react-icons/fi"
 
 const services = [
+  { icon: FiCpu, title: "AI Visibility", desc: "Get found and recommended across AI search tools.", href: "/services/ai-visibility", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop" },
+  { icon: FiGlobe, title: "Website Fixes", desc: "Speed, mobile issues, forms, and technical SEO fixed fast.", href: "/services/website-fixes", image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop" },
   {
     icon: FiCode,
     title: "Custom Software Development",
@@ -66,7 +68,7 @@ const services = [
     href: "/services/ecommerce-development",
     image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800&auto=format&fit=crop",
   },
-].filter((service) => activeServiceSlugs.has(service.href.replace("/services/", "")))
+].filter((service) => activeServiceSlugs.has(service.href.replace("/services/", ""))).sort((a, b) => ACTIVE_SERVICE_SLUGS.indexOf(a.href.replace("/services/", "")) - ACTIVE_SERVICE_SLUGS.indexOf(b.href.replace("/services/", "")))
 
 export function ServicesMegaMenu({ services, setHoveredMenu }) {
   const [hoveredIndex, setHoveredIndex] = useState(null)
@@ -76,7 +78,7 @@ export function ServicesMegaMenu({ services, setHoveredMenu }) {
       {/* Left Column: Services Overview */}
       <div className="w-full lg:w-1/3 flex flex-col justify-between bg-[#f8f9fa] rounded-2xl p-5 border border-gray-100/80">
         <div>
-          <span className="text-[10px] font-bold text-[#f2ad08] uppercase tracking-widest block mb-1">
+          <span className="text-[10px] font-bold text-[#9a6700] uppercase tracking-widest block mb-1">
             What We Do
           </span>
           <h3 className="text-lg font-bold mb-1.5 tracking-tight text-[#1b2b40]">
@@ -106,7 +108,7 @@ export function ServicesMegaMenu({ services, setHoveredMenu }) {
           <p className="text-xs font-semibold text-gray-900 leading-snug">
             Need a custom service strategy or full digital transformation plan?
           </p>
-          <span className="text-xs font-bold text-[#f2ad08] group-hover:translate-x-0.5 transition-transform duration-150 inline-flex items-center gap-1">
+          <span className="text-xs font-bold text-[#9a6700] group-hover:translate-x-0.5 transition-transform duration-150 inline-flex items-center gap-1">
             Talk to an expert &rarr;
           </span>
         </Link>
@@ -142,7 +144,7 @@ export function ServicesMegaMenu({ services, setHoveredMenu }) {
                   <div className="flex items-center gap-3 z-10 flex-1 pr-2">
                     <div
                       className={`flex items-center justify-center w-8 h-8 rounded-lg flex-shrink-0 transition-colors duration-150 ${isActive
-                          ? "bg-[#f2ad08] text-white"
+                          ? "bg-[#f2ad08] text-[#141b26]"
                           : "bg-[#141b26]/5 text-[#1b2b40] group-hover:bg-[#141b26]/10"
                         }`}
                     >
@@ -204,7 +206,7 @@ export function ServicesMegaMenu({ services, setHoveredMenu }) {
           <Link
             href="/contact"
             onClick={() => setHoveredMenu?.(null)}
-            className="font-semibold text-[#f2ad08] hover:text-[#d88f07] transition-colors"
+            className="font-semibold text-[#9a6700] hover:text-[#7c5200] transition-colors"
           >
             Request a Custom Proposal &rarr;
           </Link>
@@ -318,7 +320,7 @@ export default function Navbar() {
             src="/logo.png"
             height={38}
             width={38}
-            alt="Logo"
+            alt="VersaNex home"
             className="transition-transform duration-200 group-hover:scale-105"
             priority
           />

@@ -4,15 +4,16 @@ import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { FiFacebook } from "react-icons/fi";
 import {
-  FiTwitter,
   FiInstagram,
   FiLinkedin,
   FiMail,
   FiMapPin,
   FiPhone,
   FiArrowRight,
+  FiMessageCircle,
 } from "react-icons/fi";
 import Image from "@/components/optimized-image";
+import { siteConfig } from "@/lib/siteConfig";
 import styles from "./footer.module.css";
 
 export default function Footer() {
@@ -78,44 +79,53 @@ export default function Footer() {
                 height={50}
                 width={50}
                 sizes="(min-width: 1101px) 68px, 50px"
-                alt="VersaNex logo"
+                alt={`${siteConfig.name} logo`}
                 loading="lazy"
               />
-              <span className="text-2xl font-bold text-white">VersaNex</span>
+              <span className="text-2xl font-bold text-white">{siteConfig.name}</span>
             </div>
 
-            <p className="text-gray-400 leading-relaxed text-sm max-w-sm">
-              We transform your digital presence with strategy, creativity, and
-              engineering precision. Our mission — build experiences that
-              deliver measurable growth and user love.
+            <p className="text-gray-300 leading-relaxed text-sm max-w-sm">
+              {siteConfig.description}
             </p>
 
             <address className="mt-6 not-italic space-y-3 text-sm">
               <p className="flex items-center gap-2">
-                <FiMail className="text-[#f2ad08]" aria-hidden="true" />
+                <FiMail className="text-[#f2ad08] shrink-0" aria-hidden="true" />
                 <a
-                  href="mailto:support@versanex.site"
+                  href={`mailto:${siteConfig.email}`}
                   className="hover:text-[#f2ad08]"
                 >
-                  support@versanex.site
+                  {siteConfig.email}
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <FiPhone className="text-[#f2ad08]" aria-hidden="true" />
-                <a href="tel:+923457707337" className="hover:text-[#f2ad08]">
-                  +92 345 7707337
+                <FiPhone className="text-[#f2ad08] shrink-0" aria-hidden="true" />
+                <a href={`tel:${siteConfig.telephone}`} className="hover:text-[#f2ad08]">
+                  {siteConfig.phone}
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <FiMapPin className="text-[#f2ad08]" aria-hidden="true" />
-                Faisalabad, Pakistan
+                <FiMessageCircle className="text-[#f2ad08] shrink-0" aria-hidden="true" />
+                <a
+                  href={siteConfig.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#f2ad08]"
+                >
+                  WhatsApp: {siteConfig.phone}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <FiMapPin className="text-[#f2ad08] shrink-0" aria-hidden="true" />
+                <span>{siteConfig.address.display}</span>
               </p>
             </address>
           </div>
 
           {/* 2️⃣ Company */}
           <nav aria-label="Company">
-            <h3 className="text-lg font-semibold text-white mb-4">Company</h3>
+            <h2 className="text-lg font-semibold text-white mb-4">Company</h2>
             <ul className="space-y-2 text-sm text-gray-400">
               {[
                 ["/about", "About Us"],
@@ -136,7 +146,7 @@ export default function Footer() {
 
           {/* 3️⃣ Resources */}
           <nav aria-label="Resources">
-            <h3 className="text-lg font-semibold text-white mb-4">Resources</h3>
+            <h2 className="text-lg font-semibold text-white mb-4">Resources</h2>
             <ul className="space-y-2 text-sm text-gray-400">
               {[
                 ["/faqs", "FAQs"],
@@ -154,7 +164,7 @@ export default function Footer() {
 
           {/* 4️⃣ Newsletter */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-4">Stay Updated</h3>
+            <h2 className="text-lg font-semibold text-white mb-4">Stay Updated</h2>
             <p className="text-gray-400 text-sm mb-4">
               Subscribe to our newsletter for exclusive updates and insights.
             </p>
@@ -179,7 +189,7 @@ export default function Footer() {
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-r-md bg-[#f2ad08] text-white px-3 py-2 flex items-center gap-1 hover:bg-[#d88f07] transition-colors disabled:opacity-50"
+                className="rounded-r-md bg-[#f2ad08] text-[#141b26] px-3 py-2 flex items-center gap-1 hover:bg-[#d88f07] transition-colors disabled:opacity-50"
                 aria-label="Subscribe"
               >
                 {loading ? (
@@ -219,10 +229,10 @@ export default function Footer() {
         <hr className={`${styles.divider} my-10 border-gray-800 relative z-10`} />
 
         {/* Bottom section */}
-        <div className={`${styles.bottom} flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-500 relative z-10`}>
+        <div className={`${styles.bottom} flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-400 relative z-10`}>
           <p>
             © {new Date().getFullYear()}{" "}
-            <span className="text-gray-300 font-semibold">VersaNex</span>. All
+            <span className="text-gray-200 font-semibold">{siteConfig.name}</span>. All
             rights reserved.
           </p>
           <button
@@ -235,10 +245,10 @@ export default function Footer() {
       </div>
 
       {/* Giant Footer Text */}
-      <div className="w-full flex justify-center items-end pointer-events-none select-none overflow-hidden relative z-0 mt-8">
-        <h1 className="text-[17vw] font-black leading-[0.7] tracking-tight uppercase translate-y-[22%] bg-gradient-to-b from-gray-600/60 to-black bg-clip-text text-transparent">
-          VersaNex
-        </h1>
+      <div className="w-full flex justify-center items-end pointer-events-none select-none overflow-hidden relative z-0 mt-8" aria-hidden="true">
+        <p className="text-[17vw] font-black leading-[0.7] tracking-tight uppercase translate-y-[22%] bg-gradient-to-b from-gray-600/60 to-black bg-clip-text text-transparent">
+          {siteConfig.name}
+        </p>
       </div>
 
       {/* Decorative background blur */}

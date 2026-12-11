@@ -158,24 +158,24 @@ function DesktopHero({ introVisible, isRevealed }) {
             <div className={`${desktopStyles.heroGrid} grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end`}>
               <div className="lg:col-span-7 pointer-events-auto">
                 <h1 className={`${desktopStyles.heroTitle} text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.75rem] font-normal tracking-[-0.03em] text-[#000000] leading-[0.9] text-balance`}>
-                  Software<br className="hidden sm:block" />
-                  Development<br className="hidden sm:block" />
-                  &amp; Digital Product<br className="hidden sm:block" />
-                  Design Company.
+                  Get Your Business<br className="hidden sm:block" />
+                  Recommended by<br className="hidden sm:block" />
+                  ChatGPT &amp; Google AI
                 </h1>
               </div>
 
               <div className={`${desktopStyles.heroAside} lg:col-span-5 flex flex-col justify-end space-y-6 lg:pb-2 pointer-events-auto`}>
                 <p className={`${desktopStyles.heroCopy} text-base sm:text-[17px] text-[#556377] font-normal leading-[1.65] max-w-md tracking-tight`}>
-                  You bring the &quot;what if.&quot; We bring the code, the systems, and the launch.
+                  <span className="mb-2 block text-xs font-semibold uppercase tracking-widest">AI Visibility · Web Development · Website Fixes</span>
+                  Your customers now ask AI before they search Google. We make sure AI tools know, trust and recommend your business, and that your website converts when they arrive.
                 </p>
 
                 <div className={`${desktopStyles.heroActions} flex flex-wrap items-center gap-3 pt-1`}>
                   <Link
-                    href="/contact"
+                    href="/contact?service=ai-audit"
                     className="inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-normal text-white bg-black hover:bg-[#f2ad08] hover:text-[#141b26] transition-all duration-300 shadow-sm group"
                   >
-                    Start a Project
+                    Get Free AI Visibility Audit
                     <FiArrowUpRight className="h-4 w-4 stroke-[2]" />
                   </Link>
 
@@ -372,17 +372,18 @@ export default function Hero() {
       >
         <div className="mx-auto max-w-2xl text-center space-y-6">
           <h1 className="text-4xl sm:text-5xl font-normal tracking-tight text-[#000000] leading-tight text-balance">
-            Software Development &amp; Digital Product Design Company.
+            Get Your Business Recommended by ChatGPT &amp; Google AI
           </h1>
           <p className="text-base text-[#556377] font-normal leading-relaxed">
-            You bring the &quot;what if.&quot; We bring the code, the systems, and the launch.
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-widest">AI Visibility · Web Development · Website Fixes</span>
+            Your customers now ask AI before they search Google. We make sure AI tools know, trust and recommend your business, and that your website converts when they arrive.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              href="/contact"
+              href="/contact?service=ai-audit"
               className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-normal text-white bg-black hover:bg-[#f2ad08] hover:text-[#141b26] transition-colors duration-300 shadow-sm"
             >
-              Start a Project <FiArrowUpRight className="h-4 w-4" />
+              Get Free AI Visibility Audit <FiArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               href="/projects"

@@ -137,7 +137,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "@/components/optimized-image"
 
-export default function AboutServiceSection({ text, images }) {
+export default function AboutServiceSection({ text, images, serviceTitle = "VersaNex service" }) {
   const containerRef = useRef(null)
   const [scrollProgress, setScrollProgress] = useState(0)
 
@@ -150,37 +150,37 @@ export default function AboutServiceSection({ text, images }) {
   const defaultImages = [
     {
       id: 1,
-      src: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=800&auto=format&fit=crop",
-      alt: "Desert landscape",
+      src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=85&w=1200&auto=format&fit=crop",
+      alt: "Modern software engineering code on screen",
     },
     {
       id: 2,
-      src: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=800&auto=format&fit=crop",
-      alt: "Sunlit tree forest",
+      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=85&w=1200&auto=format&fit=crop",
+      alt: "Digital analytics and performance dashboard",
     },
     {
       id: 3,
-      src: "https://images.unsplash.com/photo-1426604966848-d7adac402bff?q=80&w=800&auto=format&fit=crop",
-      alt: "Mountain valley",
+      src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=85&w=1200&auto=format&fit=crop",
+      alt: "Web development workstation",
     },
     {
       id: 4,
-      src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop",
-      alt: "Ocean beach aerial",
+      src: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=85&w=1200&auto=format&fit=crop",
+      alt: "Clean frontend code editor",
     },
     {
       id: 5,
-      src: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop",
-      alt: "Sand dunes",
+      src: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=85&w=1200&auto=format&fit=crop",
+      alt: "UI/UX design planning",
     },
     {
       id: 6,
-      src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop",
-      alt: "Lake mountain reflection",
+      src: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=85&w=1200&auto=format&fit=crop",
+      alt: "Collaborative digital product workflow",
     },
   ]
 
-  const galleryImages = images || defaultImages
+  const galleryImages = Array.isArray(images) && images.length > 0 ? images : defaultImages
   // Duplicated array for seamless infinite auto-scroll loop
   const marqueeImages = [...galleryImages, ...galleryImages]
 
@@ -267,12 +267,12 @@ export default function AboutServiceSection({ text, images }) {
         <div className="flex w-max animate-infinite-scroll group-hover:[animation-play-state:paused] gap-4 sm:gap-5">
           {marqueeImages.map((item, index) => (
             <div
-              key={`${item.id}-${index}`}
+              key={`${typeof item === "string" ? item : item.src || item.id}-${index}`}
               className="relative w-[180px] sm:w-[220px] lg:w-[250px] h-[180px] sm:h-[220px] lg:h-[250px] rounded-2xl overflow-hidden bg-[#e4e4e7] shrink-0 border border-black/5"
             >
               <Image
                 src={typeof item === "string" ? item : item.src}
-                alt={item.alt || ""}
+                alt={typeof item === "string" ? `${serviceTitle} preview ${(index % galleryImages.length) + 1}` : (item.alt || `${serviceTitle} preview ${(index % galleryImages.length) + 1}`)}
                 fill
                 sizes="(max-width: 640px) 180px, (max-width: 1024px) 220px, 250px"
                 className="object-cover object-center hover:scale-105 transition-transform duration-500"

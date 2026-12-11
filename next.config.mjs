@@ -31,7 +31,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  productionBrowserSourceMaps: true,
   images: {
     formats: ['image/webp'],
     minimumCacheTTL: 86400,

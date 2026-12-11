@@ -39,7 +39,7 @@ export default function Testimonials() {
     },
     {
       name: "Hina S.",
-      role: "Founder, SEOPro",
+      role: "Client, SEOPro",
       quote: "VersaNex created an SEO optimization tool that truly boosted our online presence. The team was attentive to our needs and delivered a polished product on time.",
       avatar: "https://res.cloudinary.com/dit3dubrf/image/upload/v1756110277/avatar5_bcmpah.png",
       rating: 5,
@@ -66,7 +66,7 @@ export default function Testimonials() {
     >
       <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
         <SectionHeading
-          eyebrow={<span style={{ color: "#f2ad08" }}>Client Reviews</span>}
+          eyebrow={<span style={{ color: "#9a6700" }}>Client Reviews</span>}
           title="What Our Clients Say"
           align="center"
         />
@@ -121,7 +121,7 @@ export default function Testimonials() {
                         loading="lazy"
                       />
                       <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-[#f2ad08] rounded-full flex items-center justify-center">
-                        <Quote className="w-3 h-3 text-white" />
+                        <Quote className="w-3 h-3 text-[#141b26]" />
                       </div>
                     </div>
 
@@ -147,7 +147,7 @@ export default function Testimonials() {
           {/* Navigation Buttons */}
           <button
             className={`testimonial-button-prev absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 
-              bg-[#f2ad08]/90 text-white w-12 h-12 rounded-full flex items-center justify-center 
+              bg-[#f2ad08]/90 text-[#141b26] w-12 h-12 rounded-full flex items-center justify-center 
               shadow-lg backdrop-blur-sm border border-white/20 hover:bg-[#f2ad08] hover:scale-110 
               transition-all duration-300 z-20`}
             aria-label="Previous testimonial"
@@ -159,7 +159,7 @@ export default function Testimonials() {
 
           <button
             className={`testimonial-button-next absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 
-              bg-[#f2ad08]/90 text-white w-12 h-12 rounded-full flex items-center justify-center 
+              bg-[#f2ad08]/90 text-[#141b26] w-12 h-12 rounded-full flex items-center justify-center 
               shadow-lg backdrop-blur-sm border border-white/20 hover:bg-[#f2ad08] hover:scale-110 
               transition-all duration-300 z-20`}
             aria-label="Next testimonial"

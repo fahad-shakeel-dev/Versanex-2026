@@ -9,6 +9,8 @@ import { services } from "@/data/services"
 import ProcessFlow from "@/components/services/process-flow"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
+import StructuredData from "@/components/seo/StructuredData"
+import { createBreadcrumbs } from "@/lib/seo"
 import styles from "./services.module.css"
 
 const serviceIcons = {
@@ -59,14 +61,19 @@ export default function ServicesPage() {
 
   return (
     <>
+      <StructuredData
+        data={createBreadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
       <Navbar />
       <main ref={pageRef} className={styles.page}>
         <section className={styles.hero}>
-          <div data-hero-reveal className={styles.eyebrow}>Our expertise</div>
-          <h1 data-hero-reveal className={styles.heading}>Transformative<br />digital services.</h1>
+          <div data-hero-reveal className={styles.eyebrow}>AI Visibility · Website Fixes · Web Development</div>
+          <h1 data-hero-reveal className={styles.heading}>Services for a more<br />visible business.</h1>
           <p data-hero-reveal className={styles.intro}>
-            Thoughtful design. Powerful technology. From your first idea to your next big milestone,
-            we build digital experiences that move your business forward.
+            We help businesses get found in AI search, fix websites that are holding them back, and build modern digital products.
           </p>
         </section>
 

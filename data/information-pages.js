@@ -2,6 +2,39 @@
 
 export const faqData = [
   {
+    category: "AI Visibility & Website Fixes",
+    questions: [
+      {
+        q: "What is AI visibility?",
+        a: "AI visibility is making sure AI assistants like ChatGPT, Perplexity, Gemini, and Google AI Overviews can read, understand, and trust your business so they recommend it when customers ask.",
+      },
+      {
+        q: "How do I get my business recommended by ChatGPT?",
+        a: "Deliver your content in clean server-rendered HTML, add accurate Organization, Service, and FAQPage JSON-LD schema, publish an llms.txt file, write clear answer-first copy, and keep your business name, services, and contact details identical across your site and trusted profiles.",
+      },
+      {
+        q: "What is llms.txt?",
+        a: "llms.txt is a plain-text Markdown file at the root of your website that gives AI assistants a clean, structured summary of who you are, what you offer, and which pages to read first.",
+      },
+      {
+        q: "What is the difference between SEO and AI visibility (GEO/AEO)?",
+        a: "Traditional SEO focuses on ranking links in search engine results, while AI visibility (GEO/AEO) makes your business easy for AI answer engines to understand, trust, and cite directly inside generated answers.",
+      },
+      {
+        q: "Why is my website slow and how can it be fixed?",
+        a: "Slow websites are usually caused by unoptimized images, heavy client-side JavaScript, render-blocking fonts or scripts, and poor Core Web Vitals. VersaNex fixes these with image optimization, lighter bundles, server rendering, and caching.",
+      },
+      {
+        q: "Does VersaNex work with clients outside Pakistan?",
+        a: "Yes. Based in Faisalabad, Pakistan, VersaNex works with clients across the United Kingdom, United States, United Arab Emirates, Saudi Arabia, and Pakistan.",
+      },
+      {
+        q: "How much does an AI visibility audit cost?",
+        a: "Your first AI visibility audit starts from a free audit where we check how ChatGPT and Google AI see your business and send a clear fix list.",
+      },
+    ],
+  },
+  {
     "category": "Custom Software Development",
     "questions": [
       {
@@ -130,7 +163,7 @@ export const privacyData = [
   {
     title: "12. Contact Us",
     content:
-      "If you have questions about this privacy policy or our privacy practices, please contact us at privacy@versanex.com or through our contact form. We will respond to your inquiry within 30 days. You can also reach out to our Data Protection Officer for privacy-related concerns.",
+      "If you have questions about this privacy policy or our privacy practices, please contact us at support@versanex.site or through our contact form. We will respond to your inquiry within 30 days. You can also reach out to our Data Protection Officer for privacy-related concerns.",
   },
 ]
 

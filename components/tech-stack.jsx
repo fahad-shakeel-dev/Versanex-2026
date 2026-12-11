@@ -58,7 +58,7 @@ export default function TechStack() {
         <div className="text-center">
           <SectionHeading
             eyebrow={
-              <span className="font-semibold" style={{ color: "#f2ad08" }}>
+              <span className="font-semibold" style={{ color: "#9a6700" }}>
                 Tools We Use
               </span>
             }
@@ -104,7 +104,7 @@ export default function TechStack() {
           <div className="mt-10 text-center">
             <button
               onClick={() => setShowAll(!showAll)}
-              className="px-6 py-2 rounded-full bg-[#f2ad08] text-white font-semibold hover:bg-[#d88f07] transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+              className="px-6 py-2 rounded-full bg-[#f2ad08] text-[#141b26] font-semibold hover:bg-[#d88f07] transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
             >
               {showAll ? "Show Less" : "View More"}
             </button>

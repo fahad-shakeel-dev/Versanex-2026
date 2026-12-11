@@ -38,7 +38,7 @@
 //     {
 //         id: "03",
 //         title: "BUILD",
-//         desc: "We build it in Framer, fast and clean, ready for your team to run.",
+//         desc: "We build it with modern web technology, fast and clean, ready for your team to run.",
 //         image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
 //         fraction: 0.65,
 //         y: 130,
@@ -441,7 +441,7 @@
 //     {
 //         id: "03",
 //         title: "BUILD",
-//         desc: "We build it in Framer, fast and clean, ready for your team to run.",
+//         desc: "We build it with modern web technology, fast and clean, ready for your team to run.",
 //         image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
 //         fraction: 0.65,
 //         x: 980,
@@ -811,7 +811,7 @@ const STEPS = [
     {
         id: "03",
         title: "Build",
-        desc: "We build it in Framer, fast and clean, ready for your team to run.",
+        desc: "We build it with modern web technology, fast and clean, ready for your team to run.",
         image: "/about-flow/build.webp",
         imageAlt: "Laptop displaying development code and a website preview with a matching mobile site",
         fraction: 0.64,

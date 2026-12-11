@@ -13,29 +13,36 @@ async function verifyJWT(token) {
 }
 
 export async function middleware(request) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").toLowerCase();
 
-  // Allow login page
-  if (pathname.startsWith("/admin/login")) {
-    return NextResponse.next();
+  // Enforce single 301 redirect from apex domain to canonical www host.
+  if (host === "versanex.site" || host.startsWith("versanex.site:")) {
+    return NextResponse.redirect(new URL(`https://www.versanex.site${pathname}${search}`), 301);
   }
 
-  const token = request.cookies.get("auth-cookie")?.value;
+  if (pathname.startsWith("/admin")) {
+    // Allow login page
+    if (pathname.startsWith("/admin/login")) {
+      return NextResponse.next();
+    }
 
-  if (!token) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+    const token = request.cookies.get("auth-cookie")?.value;
+
+    if (!token) {
+      return NextResponse.redirect(new URL("/admin/login", request.url));
+    }
+
+    const decoded = await verifyJWT(token);
+
+    if (!decoded) {
+      return NextResponse.redirect(new URL("/admin/login", request.url));
+    }
   }
-
-  const decoded = await verifyJWT(token);
-
-  if (!decoded) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
-  }
-
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

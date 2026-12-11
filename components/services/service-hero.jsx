@@ -112,6 +112,7 @@ export default function ServiceHero({ service }) {
   }
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const ctx = gsap.context(() => {
       // 1. Left Title: Smooth vertical fade-in
       gsap.from("[data-hero-title]", {
@@ -167,9 +168,9 @@ export default function ServiceHero({ service }) {
           <div className="lg:col-span-7">
             <h1
               data-hero-title
-              className="text-4xl sm:text-6xl lg:text-[80px] xl:text-[88px] font-medium tracking-tight text-[#0f1420] leading-[1.03] max-w-[14ch]"
+              className="max-w-[16ch] text-4xl font-medium leading-[1.08] tracking-tight text-[#0f1420] sm:text-6xl lg:text-[4.25rem] xl:text-[4.5rem]"
             >
-              {heroData.title}
+              {heroData.heroTitle || heroData.title}
             </h1>
           </div>
 
@@ -179,7 +180,7 @@ export default function ServiceHero({ service }) {
             {/* Lighter Slate Paragraph */}
             <p
               data-hero-desc
-              className="text-base sm:text-lg lg:text-[18px] leading-relaxed text-[#717e92] font-normal tracking-wide max-w-lg mb-8 sm:mb-10"
+              className="mb-8 max-w-lg text-base font-normal leading-relaxed text-[#717e92] sm:mb-10 sm:text-lg"
             >
               {heroData.description}
             </p>

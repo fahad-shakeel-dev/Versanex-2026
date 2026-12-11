@@ -4,24 +4,25 @@ import { useMemo, useState, useEffect } from "react"
 import Image from "@/components/optimized-image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { withProjectMedia } from "@/data/project-media"
-import { absoluteUrl } from "@/lib/seo"
+import { getStaticProjects, withProjectMedia } from "@/data/project-media"
+import { briefProjects } from "@/data/brief-projects"
+import { absoluteUrl, serializeJsonLd } from "@/lib/seo"
 import styles from "./portfolio.module.css"
 
+const initialFeaturedProjects = [...briefProjects.slice(0, 3), ...getStaticProjects().slice(0, 1)]
+
 export default function Portfolio() {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [projects, setProjects] = useState(initialFeaturedProjects)
 
   useEffect(() => {
     fetch("/api/projects")
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.data)) {
-          setProjects(data.data.map(withProjectMedia))
+          setProjects([...briefProjects.slice(0, 3), ...data.data.map(withProjectMedia)].slice(0, 4))
         }
       })
       .catch((err) => { console.error("Error fetching projects:", err) })
-      .finally(() => { setLoading(false) })
   }, [])
 
   const displayProjects = useMemo(() => projects.slice(0, 4), [projects])
@@ -34,8 +35,12 @@ export default function Portfolio() {
     itemListElement: displayProjects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: absoluteUrl(`/projects/${p.slug}`),
-      name: p.title,
+      item: {
+        "@type": "CreativeWork",
+        url: p.isBriefProject ? absoluteUrl(`/projects#${p.slug}`) : absoluteUrl(`/projects/${p.slug}`),
+        name: p.title,
+        description: p.description,
+      },
     })),
   }), [displayProjects])
 
@@ -61,7 +66,7 @@ export default function Portfolio() {
       variants={variants}
       className="group relative flex flex-col cursor-pointer"
     >
-      <Link href={`/projects/${p.slug}`} className="block">
+      <Link href={p.isBriefProject ? "/projects" : `/projects/${p.slug}`} className="block">
         <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-slate-200 dark:bg-neutral-900 shadow-sm transition-all duration-500 group-hover:shadow-2xl">
           <Image
             src={p.homeImage?.url || p.images?.[0]?.url || "/placeholder.svg"}
@@ -125,16 +130,7 @@ export default function Portfolio() {
         </motion.div>
 
         <div className="min-h-[400px]">
-          {loading ? (
-            <div className={`${styles.grid} grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14`}>
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="space-y-4">
-                  <div className="aspect-[16/11] rounded-2xl bg-slate-200 dark:bg-neutral-800 animate-pulse" />
-                  <div className="h-5 w-1/2 bg-slate-200 dark:bg-neutral-800 rounded animate-pulse" />
-                </div>
-              ))}
-            </div>
-          ) : displayProjects.length > 0 ? (
+          {displayProjects.length > 0 ? (
             <div className={`${styles.grid} grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start`}>
               <div className={`${styles.column} flex flex-col gap-12 sm:gap-16`}>
                 {leftColumn.map((p, i) => <ProjectCard key={p.slug || i} p={p} index={i} variants={leftCardVariants} />)}
@@ -161,7 +157,7 @@ export default function Portfolio() {
           </Link>
         </motion.div>
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       </div>
     </section>
   )

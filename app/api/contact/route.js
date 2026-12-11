@@ -8,7 +8,7 @@ export async function POST(req) {
     await connectDB()
 
     const body = await req.json()
-    const { name, email, service, description, status, priority, notes } = body
+    const { name, email, websiteUrl, service, description, status, priority, notes } = body
 
     // Basic validation
     if (!name || !email || !description) {
@@ -22,6 +22,7 @@ export async function POST(req) {
       name,
       email,
       service,
+      websiteUrl,
       description,
       status,
       priority,

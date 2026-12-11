@@ -2,9 +2,9 @@
 
 import { FaWhatsapp } from "react-icons/fa";
 import { useState } from "react";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function WhatsappButton() {
-  const phoneNumber = "+923457707337";
   const message = "Hello! I'd like to inquire about your services.";
 
   const [hovered, setHovered] = useState(false);
@@ -22,7 +22,7 @@ export default function WhatsappButton() {
 
       {/* WhatsApp Button */}
       <a
-        href={`https://wa.me/${phoneNumber.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`}
+        href={`${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contact us via WhatsApp"

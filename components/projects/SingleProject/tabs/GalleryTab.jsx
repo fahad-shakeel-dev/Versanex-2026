@@ -871,7 +871,7 @@ export default function GalleryTab({
 
           <button
             onClick={() => setRefreshKey((prev) => prev + 1)}
-            className="px-3 py-1 sm:px-4 sm:py-2 text-sm sm:text-base bg-[#f2ad08] text-white rounded-lg shadow hover:bg-[#d88f07] active:bg-[#c27c05] transition"
+            className="px-3 py-1 sm:px-4 sm:py-2 text-sm sm:text-base bg-[#f2ad08] text-[#141b26] rounded-lg shadow hover:bg-[#d88f07] active:bg-[#c27c05] transition"
           >
             Refresh
           </button>

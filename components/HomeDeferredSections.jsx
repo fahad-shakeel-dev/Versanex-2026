@@ -1,37 +1,20 @@
 "use client"
 
-import { lazy, Suspense, useEffect, useState } from "react"
-import LazySection from "./LazySection"
+import dynamic from "next/dynamic"
+import { Suspense, useEffect, useState } from "react"
 
-const Portfolio = lazy(() => import("./portfolio"))
-const Process = lazy(() => import("./Process-Section"))
-const Brands = lazy(() => import("./brands-we-work-with"))
-const Instagram = lazy(() => import("./instagram"))
-const Contact = lazy(() => import("./contact"))
-const Popup = lazy(() => import("./DynamicPopup"))
+const Portfolio = dynamic(() => import("./portfolio"), { ssr: true })
+const Process = dynamic(() => import("./Process-Section"), { ssr: true })
+const Brands = dynamic(() => import("./brands-we-work-with"), { ssr: true })
+const Instagram = dynamic(() => import("./instagram"), { ssr: true })
+const Contact = dynamic(() => import("./contact"), { ssr: true })
+const Popup = dynamic(() => import("./DynamicPopup"), { ssr: false })
 
-function ResolvedSection({ component: Component, anchor }) {
-  useEffect(() => {
-    if (anchor && window.location.hash === `#${anchor}`) {
-      document.getElementById(anchor)?.scrollIntoView()
-    }
-  }, [anchor])
-  return <Component />
-}
-
-function Deferred({ component: Component, minHeight, anchor }) {
-  return <LazySection minHeight={minHeight} anchor={anchor}>
-    <Suspense fallback={<div style={{ minHeight }} aria-hidden="true" />}>
-      <ResolvedSection component={Component} anchor={anchor} />
-    </Suspense>
-  </LazySection>
-}
-
-export function LazyPortfolio() { return <Deferred component={Portfolio} minHeight="500px" anchor="work" /> }
-export function LazyProcess() { return <Deferred component={Process} minHeight="400px" /> }
-export function LazyBrands() { return <Deferred component={Brands} minHeight="400px" /> }
-export function LazyInstagram() { return <Deferred component={Instagram} minHeight="400px" anchor="instagram" /> }
-export function LazyContact() { return <Deferred component={Contact} minHeight="500px" anchor="contact" /> }
+export function LazyPortfolio() { return <Portfolio /> }
+export function LazyProcess() { return <Process /> }
+export function LazyBrands() { return <Brands /> }
+export function LazyInstagram() { return <Instagram /> }
+export function LazyContact() { return <Contact /> }
 export function LazyPopup() {
   const [ready, setReady] = useState(false)
   useEffect(() => {
