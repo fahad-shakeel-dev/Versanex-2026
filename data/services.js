@@ -23,11 +23,11 @@ const serviceCatalog = [
   {
     id: 1,
     slug: "custom-software-development",
-    title: "Custom Software & Apps",
+    title: "Custom Software & Web Apps",
     seoTitle: "Custom Software & App Development | VersaNex",
     seoDescription: "Booking systems, HRMS and attendance kiosks, dashboards, SaaS platforms, and mobile apps built around your business workflow by VersaNex.",
     subtitle: "Tailor-Made Software for Real Problems",
-    description: "Custom software and app development builds booking systems, HRMS platforms, dashboards, SaaS products, and mobile apps tailored around your business. VersaNex engineers scalable systems for startups and companies outgrowing off-the-shelf tools.",
+    description: "Booking systems, HRMS, dashboards, SaaS platforms and mobile apps, built around how your business works.",
     icon: "FaCode",
     accentColor: "#F4A500",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop",
@@ -51,7 +51,7 @@ const serviceCatalog = [
       ]
     },
     detailsData: {
-      title: "Custom Software Development",
+    title: "Custom Software & Web Apps",
       subheading: "Off-the-shelf solutions often force you to change your processes. We build software that adapts to your unique workflows, driving efficiency and growth.",
       secondaryDescription: "From architecture to deployment, our engineering team ensures your application is secure, maintainable, and built on modern, future-proof technologies.",
       deliverablesTitle: "What we deliver",
@@ -886,7 +886,7 @@ serviceCatalog.unshift(
   {
     id: "ai-visibility",
     slug: "ai-visibility",
-    title: "AI Visibility",
+    title: "AI-Ready Websites",
     seoTitle: "AI Visibility Services | Get Found in ChatGPT | VersaNex",
     seoDescription: "AI visibility helps ChatGPT and Google AI understand and recommend your business. VersaNex audits AI signals and fixes what matters.",
     heroTitle: "Get Found in AI Search",

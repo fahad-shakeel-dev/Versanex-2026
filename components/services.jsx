@@ -3,14 +3,23 @@ import Link from "next/link"
 import { services as serviceCatalog } from "@/data/services"
 import styles from "./services.module.css"
 
-const services = serviceCatalog.map((service, index) => ({
-  id: "S/" + String(index + 1).padStart(3, "0"),
-  slug: service.slug,
-  title: service.title,
-  description: service.description,
-  image: service.image,
-  href: "/services/" + service.slug,
-}))
+const homepageServices = [
+  { slug: "web-development", title: "Website Design & Development", description: "Fast, responsive business websites and landing pages built with Next.js, designed to turn visitors into enquiries." },
+  { slug: "custom-software-development", title: "Custom Software & Web Apps", description: "Booking systems, HRMS, dashboards, SaaS platforms and mobile apps, built around how your business works." },
+  { slug: "website-fixes", title: "Website Fixes & Speed Optimization", description: "Slow pages, mobile issues, broken forms or poor Core Web Vitals, fixed without a full rebuild." },
+  { slug: "ai-visibility", title: "AI-Ready Websites", description: "Clean code, structured data and answer-first content help ChatGPT and Google AI understand your business and include it in relevant answers." },
+]
+
+const services = homepageServices.map((service, index) => {
+  const source = serviceCatalog.find((item) => item.slug === service.slug)
+  return {
+    ...service,
+    id: "S/" + String(index + 1).padStart(3, "0"),
+    image: source?.image || "/placeholder.svg",
+    heroPoints: source?.heroPoints || [],
+    href: "/services/" + service.slug,
+  }
+})
 
 export default function ServicesSection() {
   return (
@@ -58,7 +67,6 @@ export default function ServicesSection() {
                       <span className={`${styles.serviceId} text-xs font-mono italic text-slate-500 dark:text-slate-500 block mb-3`}>
                         {service.id}
                       </span>
-                      {service.slug === "ai-visibility" && <span className="mb-3 inline-flex rounded-full bg-[#f2ad08] px-3 py-1 text-xs font-semibold text-[#141b26]">Main Service</span>}
                       <h3 className={`${styles.title} text-[clamp(1.5rem,5vw,2.25rem)] lg:text-5xl [overflow-wrap:anywhere] font-normal text-slate-900 dark:text-white tracking-tight leading-tight`}>
                         {service.title}
                       </h3>

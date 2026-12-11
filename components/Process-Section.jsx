@@ -11,25 +11,25 @@ const flowSteps = [
   {
     id: "01",
     title: "DISCOVER",
-    description: "We understand your goals, your users, and the challenges your digital product needs to solve.",
+    description: "We learn about your business, customers, and goals.",
     progress: "25%",
   },
   {
     id: "02",
     title: "DESIGN",
-    description: "We map the user journey and design intuitive interfaces that bring your vision to life.",
+    description: "We map the user journey and design clean, conversion-focused pages.",
     progress: "50%",
   },
   {
     id: "03",
     title: "BUILD",
-    description: "We develop and test your website, app, or software with performance and scalability in mind.",
+    description: "We develop, test, and optimize for speed, SEO, and AI search.",
     progress: "75%",
   },
   {
     id: "04",
     title: "LAUNCH",
-    description: "We deploy your product, guide your team, and support you as your business grows.",
+    description: "We deploy your project, hand it over, and support you as you grow.",
     progress: "100%",
   },
 ]
@@ -41,7 +41,7 @@ const STEPS = [
   {
     num: "1",
     title: "DISCOVER",
-    desc: "We understand your goals, your users, and the challenges your digital product needs to solve.",
+    desc: "We learn about your business, customers, and goals.",
     left: 15.8333,
     top: 80,
     capTop: 28, // Above the curve
@@ -57,7 +57,7 @@ const STEPS = [
   {
     num: "2",
     title: "DESIGN",
-    desc: "We map the user journey and design intuitive interfaces that bring your vision to life.",
+    desc: "We map the user journey and design clean, conversion-focused pages.",
     left: 40.8333,
     top: 20,
     capTop: 58, // Below the curve
@@ -73,7 +73,7 @@ const STEPS = [
   {
     num: "3",
     title: "BUILD",
-    desc: "We develop and test your website, app, or software with performance and scalability in mind.",
+    desc: "We develop, test, and optimize for speed, SEO, and AI search.",
     left: 65.8333,
     top: 80,
     capTop: 28, // Above the curve
@@ -88,7 +88,7 @@ const STEPS = [
   {
     num: "4",
     title: "LAUNCH",
-    desc: "We deploy your product, guide your team, and support you as your business grows.",
+    desc: "We deploy your project, hand it over, and support you as you grow.",
     left: 90.8333,
     top: 20,
     capTop: 58, // Below the curve

@@ -11,7 +11,7 @@ import aboutStyles from "./desktop-about.module.css"
 import { FiArrowUpRight } from "react-icons/fi"
 
 const textContent =
-  "At VersaNex, we craft fast, scalable, and beautiful digital products that drive real business results. From strategy and UX design to full-stack development, our multidisciplinary teams collaborate closely to transform ideas into impactful digital experiences that stand out in the modern web landscape."
+  "VersaNex is a web development studio from Faisalabad, Pakistan, working with businesses in the UK, US, Gulf and Pakistan. We build websites, booking systems, dashboards and SaaS platforms using Next.js and the MERN stack: fast, scalable, and easy for both people and AI to understand."
 
 /* Word-by-Word Scroll Reveal Component — kept for short headings/labels only.
    (Removed from the long paragraph: per-word color interpolation across 40+ words
@@ -158,24 +158,24 @@ function DesktopHero({ introVisible, isRevealed }) {
             <div className={`${desktopStyles.heroGrid} grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end`}>
               <div className="lg:col-span-7 pointer-events-auto">
                 <h1 className={`${desktopStyles.heroTitle} text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.75rem] font-normal tracking-[-0.03em] text-[#000000] leading-[0.9] text-balance`}>
-                  Get Your Business<br className="hidden sm:block" />
-                  Recommended by<br className="hidden sm:block" />
-                  ChatGPT &amp; Google AI
+                  Websites That Win<br className="hidden sm:block" />
+                  Customers, Built Ready<br className="hidden sm:block" />
+                  for AI Search
                 </h1>
               </div>
 
               <div className={`${desktopStyles.heroAside} lg:col-span-5 flex flex-col justify-end space-y-6 lg:pb-2 pointer-events-auto`}>
                 <p className={`${desktopStyles.heroCopy} text-base sm:text-[17px] text-[#556377] font-normal leading-[1.65] max-w-md tracking-tight`}>
-                  <span className="mb-2 block text-xs font-semibold uppercase tracking-widest">AI Visibility · Web Development · Website Fixes</span>
-                  Your customers now ask AI before they search Google. We make sure AI tools know, trust and recommend your business, and that your website converts when they arrive.
+                  <span className="mb-2 block text-xs font-semibold uppercase tracking-widest">Web Development · Custom Software · AI-Ready Websites</span>
+                  We design and develop fast, modern websites and web apps for growing businesses. Every site we build is structured so Google, ChatGPT and other AI tools can understand and recommend your business.
                 </p>
 
                 <div className={`${desktopStyles.heroActions} flex flex-wrap items-center gap-3 pt-1`}>
                   <Link
-                    href="/contact?service=ai-audit"
+                    href="/contact"
                     className="inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-normal text-white bg-black hover:bg-[#f2ad08] hover:text-[#141b26] transition-all duration-300 shadow-sm group"
                   >
-                    Get Free AI Visibility Audit
+                    Start Your Project
                     <FiArrowUpRight className="h-4 w-4 stroke-[2]" />
                   </Link>
 
@@ -230,7 +230,7 @@ function DesktopHero({ introVisible, isRevealed }) {
 
                   <h2 id="about-heading" className="max-w-2xl text-balance">
                     <ScrollRevealText
-                      text="Building Digital Experiences That Drive Real Impact"
+                      text="A Development Studio Built for Growth"
                       progress={aboutProgress}
                       className={`${aboutStyles.heading} text-3xl lg:text-4xl xl:text-5xl font-normal tracking-tight leading-[1.15] text-neutral-900`}
                       baseColor="#a3a3a3"
@@ -245,6 +245,9 @@ function DesktopHero({ introVisible, isRevealed }) {
                     >
                       {textContent}
                     </motion.p>
+                    <Link href="/about" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#141b26] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#f2ad08] hover:text-[#141b26]">
+                      Get to Know VersaNex <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
 
@@ -372,18 +375,18 @@ export default function Hero() {
       >
         <div className="mx-auto max-w-2xl text-center space-y-6">
           <h1 className="text-4xl sm:text-5xl font-normal tracking-tight text-[#000000] leading-tight text-balance">
-            Get Your Business Recommended by ChatGPT &amp; Google AI
+            Websites That Win Customers, Built Ready for AI Search
           </h1>
           <p className="text-base text-[#556377] font-normal leading-relaxed">
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-widest">AI Visibility · Web Development · Website Fixes</span>
-            Your customers now ask AI before they search Google. We make sure AI tools know, trust and recommend your business, and that your website converts when they arrive.
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-widest">Web Development · Custom Software · AI-Ready Websites</span>
+            We design and develop fast, modern websites and web apps for growing businesses. Every site we build is structured so Google, ChatGPT and other AI tools can understand and recommend your business.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              href="/contact?service=ai-audit"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-normal text-white bg-black hover:bg-[#f2ad08] hover:text-[#141b26] transition-colors duration-300 shadow-sm"
             >
-              Get Free AI Visibility Audit <FiArrowUpRight className="h-4 w-4" />
+              Start Your Project <FiArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               href="/projects"
@@ -416,7 +419,7 @@ export default function Hero() {
           <div className="flex flex-col gap-6 sm:gap-8">
             <div className="min-w-0 max-w-2xl">
               <h2 id="about-mobile-heading" className="text-[clamp(2.25rem,6vw,3.5rem)] font-normal tracking-tight leading-[1.12] text-balance">
-                Building Digital Experiences That Drive Real Impact
+                A Development Studio Built for Growth
               </h2>
               <p className="mt-6 text-base sm:text-lg leading-[1.75] text-[#556377]">
                 {textContent}

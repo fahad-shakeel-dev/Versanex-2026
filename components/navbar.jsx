@@ -24,18 +24,20 @@ import {
 } from "react-icons/fi"
 
 const services = [
-  { icon: FiCpu, title: "AI Visibility", desc: "Get found and recommended across AI search tools.", href: "/services/ai-visibility", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop" },
-  { icon: FiGlobe, title: "Website Fixes", desc: "Speed, mobile issues, forms, and technical SEO fixed fast.", href: "/services/website-fixes", image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop" },
+  { icon: FiGlobe, title: "Website Design & Development", desc: "Fast, responsive Next.js websites designed to turn visitors into enquiries.", href: "/services/web-development", image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=800&auto=format&fit=crop" },
+  { icon: FiCode, title: "Custom Software & Web Apps", desc: "Booking systems, HRMS, dashboards, SaaS and mobile apps built around your business.", href: "/services/custom-software-development", image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" },
+  { icon: FiGlobe, title: "Website Fixes & Speed Optimization", desc: "Speed, mobile issues, forms, and Core Web Vitals fixed fast.", href: "/services/website-fixes", image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop" },
+  { icon: FiCpu, title: "AI-Ready Websites", desc: "Clean code, structured data, and content AI tools can understand.", href: "/services/ai-visibility", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop" },
   {
     icon: FiCode,
-    title: "Custom Software Development",
+    title: "Custom Software & Web Apps",
     desc: "Bespoke software engineered from the ground up â€” MVPs, enterprise systems, APIs, and automation tools.",
     href: "/services/custom-software-development",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
   },
   {
     icon: FiGlobe,
-    title: "Web Development",
+    title: "Website Design & Development",
     desc: "Fast, responsive, SEO-optimized websites and web apps built with Next.js and modern frameworks.",
     href: "/services/web-development",
     image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=800&auto=format&fit=crop",
@@ -68,7 +70,7 @@ const services = [
     href: "/services/ecommerce-development",
     image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800&auto=format&fit=crop",
   },
-].filter((service) => activeServiceSlugs.has(service.href.replace("/services/", ""))).sort((a, b) => ACTIVE_SERVICE_SLUGS.indexOf(a.href.replace("/services/", "")) - ACTIVE_SERVICE_SLUGS.indexOf(b.href.replace("/services/", "")))
+].filter((service) => activeServiceSlugs.has(service.href.replace("/services/", ""))).sort((a, b) => ACTIVE_SERVICE_SLUGS.indexOf(a.href.replace("/services/", "")) - ACTIVE_SERVICE_SLUGS.indexOf(b.href.replace("/services/", ""))).filter((service, index, items) => items.findIndex((item) => item.href === service.href) === index)
 
 export function ServicesMegaMenu({ services, setHoveredMenu }) {
   const [hoveredIndex, setHoveredIndex] = useState(null)

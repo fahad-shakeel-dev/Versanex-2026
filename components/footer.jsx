@@ -86,7 +86,7 @@ export default function Footer() {
             </div>
 
             <p className="text-gray-300 leading-relaxed text-sm max-w-sm">
-              {siteConfig.description}
+              {siteConfig.footerTagline}
             </p>
 
             <address className="mt-6 not-italic space-y-3 text-sm">
